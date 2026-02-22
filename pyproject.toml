@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "lexicli"
+version = "0.1.0"
+description = "A command-line toolkit for advanced NLP tasks"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "LexiCLI Contributors" }]
+requires-python = ">=3.8"
+keywords = ["nlp", "cli", "machine-learning", "text-processing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "click>=8.1",
+    "nltk>=3.8",
+    "spacy>=3.7",
+    "scikit-learn>=1.3",
+    "gensim>=4.3",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "fastapi>=0.104",
+    "uvicorn[standard]>=0.24",
+    "joblib>=1.3",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dl = [
+    "torch>=2.0",
+    "transformers>=4.35",
+    "datasets>=2.14",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "mypy>=1.6",
+]
+
+[project.scripts]
+lexicli = "lexicli.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/msshe/LexiCLI-Advanced-NLP-Toolkit"
+Repository = "https://github.com/msshe/LexiCLI-Advanced-NLP-Toolkit"
+"Bug Tracker" = "https://github.com/msshe/LexiCLI-Advanced-NLP-Toolkit/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lexicli*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.8"
+strict = false
+ignore_missing_imports = true
